@@ -1,15 +1,21 @@
 /**
  * Populate HTML tables from CSV files.
  *
- * Usage:
+ * Usage with a local CSV:
  * <table data-csv-table data-csv-src="data/example-table.csv">
  *   <thead></thead>
  *   <tbody></tbody>
  * </table>
  *
- * The first CSV row becomes the table headings. Every following row becomes
- * a table row. Add another table and CSV file whenever another editable
- * table is needed.
+ * Usage with Google Sheets:
+ * <table data-csv-table data-table-id="exampleTable">
+ *   <thead></thead>
+ *   <tbody></tbody>
+ * </table>
+ *
+ * Configure the published Google Sheets CSV URL and a local fallback CSV
+ * in js/site-config.js. The first CSV row becomes the table headings.
+ * Every following row becomes a table row.
  */
 (function () {
   "use strict";
@@ -87,28 +93,53 @@
     });
   }
 
-  async function loadTable(table) {
-    const source = table.dataset.csvSrc;
-    if (!source) return;
-
-    try {
-      const response = await fetch(source, { cache: "no-cache" });
-      if (!response.ok) {
-        throw new Error(`Could not load ${source}: ${response.status}`);
-      }
-
-      renderTable(table, parseCsv(await response.text()));
-    } catch (error) {
-      console.error(error);
-      const tbody = table.querySelector("tbody") || table.createTBody();
-      tbody.replaceChildren();
-      const row = tbody.insertRow();
-      const cell = row.insertCell();
-      cell.textContent = "Table data could not be loaded.";
+  async function fetchCsv(source) {
+    const response = await fetch(source, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Could not load ${source}: ${response.status}`);
     }
+
+    const rows = parseCsv(await response.text());
+    if (rows.length === 0) {
+      throw new Error(`No table data found in ${source}`);
+    }
+    return rows;
   }
 
-  document
-    .querySelectorAll("table[data-csv-table][data-csv-src]")
-    .forEach(loadTable);
+  function tableSources(table) {
+    const tableId = table.dataset.tableId;
+    const configuredTable =
+      window.BANKSTOWN_SITE_CONFIG?.googleSheetsTables?.[tableId];
+
+    return [
+      configuredTable?.publishedCsvUrl,
+      table.dataset.csvSrc,
+      configuredTable?.fallbackCsvUrl,
+    ].filter((source, index, sources) => source && sources.indexOf(source) === index);
+  }
+
+  async function loadTable(table) {
+    const sources = tableSources(table);
+    if (sources.length === 0) return;
+
+    let lastError;
+    for (const source of sources) {
+      try {
+        renderTable(table, await fetchCsv(source));
+        return;
+      } catch (error) {
+        lastError = error;
+        console.warn(error);
+      }
+    }
+
+    console.error(lastError);
+    const tbody = table.querySelector("tbody") || table.createTBody();
+    tbody.replaceChildren();
+    const row = tbody.insertRow();
+    const cell = row.insertCell();
+    cell.textContent = "Table data could not be loaded.";
+  }
+
+  document.querySelectorAll("table[data-csv-table]").forEach(loadTable);
 })();

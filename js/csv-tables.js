@@ -75,22 +75,20 @@
     }
 
     const [headings, ...bodyRows] = rows;
-    const headingRow = thead.insertRow();
 
-    headings.forEach((heading) => {
-      const cell = document.createElement("th");
-      cell.scope = "col";
-      cell.textContent = heading.trim();
-      headingRow.appendChild(cell);
-    });
+headings.forEach((heading, columnIndex) => {
+  const row = tbody.insertRow();
 
-    bodyRows.forEach((values) => {
-      const row = tbody.insertRow();
-      headings.forEach((_, columnIndex) => {
-        const cell = row.insertCell();
-        cell.textContent = (values[columnIndex] || "").trim();
-      });
-    });
+  const label = document.createElement("th");
+  label.scope = "row";
+  label.textContent = heading.trim();
+  row.appendChild(label);
+
+  bodyRows.forEach((values) => {
+    const cell = row.insertCell();
+    cell.textContent = (values[columnIndex] || "").trim();
+  });
+});
   }
 
   async function fetchCsv(source) {

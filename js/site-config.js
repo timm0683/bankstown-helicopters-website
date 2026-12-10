@@ -11,7 +11,8 @@
 window.BANKSTOWN_SITE_CONFIG = {
   googleSheetsTables: {
     exampleTable: {
-      publishedCsvUrl: "",
+      publishedCsvUrl:
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRz_2IItn9OoRzT7jH_8Fqi93hMB0o9j0YP_6SWcYC4YSTRikN9U7kM87q0v1AzXlq8-XV4xPAehnoK/pub?gid=445560080&single=true&output=csv",
       fallbackCsvUrl: "data/example-table.csv",
     },
   },

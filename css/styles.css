@@ -1838,3 +1838,20 @@ main {
 body::before {
   height: var(--hero-bg-height, calc(10.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem)));
 }
+
+.hero-background {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100vw;
+  height: var(--hero-bg-height, calc(10.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem)));
+  object-fit: cover;
+  object-position: center 38%;
+  pointer-events: none;
+}
+
+body::before {
+  display: none;
+}

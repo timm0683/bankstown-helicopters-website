@@ -860,3 +860,86 @@ thead th {
     grid-row: auto;
   }
 }
+
+.aircraft-filter-card__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.aircraft-filter {
+  justify-content: center;
+}
+
+.aircraft-filter-card__description {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.aircraft-carousel {
+  position: relative;
+  width: min(500px, 100%);
+  aspect-ratio: 1;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  background: #cdcdcd;
+}
+
+.aircraft-carousel__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(110%);
+  transition:
+    transform 600ms ease,
+    opacity 600ms ease,
+    visibility 0s linear 600ms;
+}
+
+.aircraft-carousel__slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+.aircraft-carousel__slide.is-leaving {
+  z-index: 1;
+  opacity: 0;
+  visibility: visible;
+  transform: translateX(-110%);
+  transition-delay: 0s;
+}
+
+.aircraft-carousel__slide img {
+  display: block;
+  width: 88%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.aircraft-carousel__slide--combined img {
+  width: 42%;
+}
+
+.aircraft-carousel__slide--combined span {
+  color: #262626;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aircraft-carousel__slide {
+    transition: none;
+  }
+}

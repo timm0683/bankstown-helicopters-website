@@ -383,7 +383,23 @@
 
   document.querySelectorAll("[data-aircraft-filter]").forEach((button) => {
     button.addEventListener("click", () => {
+      const previousAircraft = selectedAircraft;
       selectedAircraft = button.dataset.aircraftFilter;
+
+      if (previousAircraft !== selectedAircraft) {
+        document
+          .querySelectorAll("[data-aircraft-slide]")
+          .forEach((slide) => {
+            if (slide.dataset.aircraftSlide === previousAircraft) {
+              slide.classList.remove("is-active");
+              slide.classList.add("is-leaving");
+              window.setTimeout(() => slide.classList.remove("is-leaving"), 650);
+            } else if (slide.dataset.aircraftSlide === selectedAircraft) {
+              slide.classList.remove("is-leaving");
+              slide.classList.add("is-active");
+            }
+          });
+      }
       document.querySelectorAll("[data-aircraft-filter]").forEach((otherButton) => {
         otherButton.setAttribute(
           "aria-pressed",

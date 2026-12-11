@@ -1704,3 +1704,9 @@ body {
     top: clamp(360px, 36vw, 440px);
   }
 }
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    top: clamp(300px, 31vw, 380px);
+  }
+}

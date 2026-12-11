@@ -2057,3 +2057,10 @@ a {
   margin: 1.5rem auto 0 0;
   text-align: left;
 }
+
+.phase-card__number-suffix {
+  display: none;
+}
+.phase-card.is-open .phase-card__number-suffix {
+  display: inline;
+}

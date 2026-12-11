@@ -246,10 +246,19 @@
       button.id = buttonId;
       button.setAttribute("aria-expanded", isOpen ? "true" : "false");
       button.setAttribute("aria-controls", panelId);
-      button.append(
-        element("span", "phase-card__number", `${String(index + 1).padStart(2, "0")}.`),
-        element("span", "phase-card__title", title),
+      const number = element(
+        "span",
+        "phase-card__number",
+        String(index + 1).padStart(2, "0"),
       );
+      number.append(
+        element(
+          "span",
+          "phase-card__number-suffix",
+          ":  VET TUITION FEE SCHEDULE",
+        ),
+      );
+      button.append(number, element("span", "phase-card__title", title));
 
       const panel = element("div", "phase-card__panel");
       panel.id = panelId;

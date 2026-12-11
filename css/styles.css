@@ -1747,3 +1747,13 @@ body {
     top: clamp(300px, calc(34vw - 30px), 390px);
   }
 }
+
+.content-accordion__reading-time {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #f0f0ee;
+  color: #8a8a86;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.3;
+}

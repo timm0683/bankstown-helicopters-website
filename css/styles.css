@@ -1539,3 +1539,37 @@ main {
   border: 0;
   background: transparent;
 }
+
+body {
+  overflow-x: hidden;
+}
+
+.aircraft-filter-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.aircraft-carousel {
+  overflow: visible;
+}
+
+.aircraft-carousel__slide--combined {
+  left: 50%;
+  width: min(980px, calc(100vw - 2rem));
+  padding: 2rem 0;
+  transform: translateX(60%);
+}
+
+.aircraft-carousel__slide--combined.is-active {
+  transform: translateX(-50%);
+}
+
+.aircraft-carousel__slide--combined.is-leaving {
+  transform: translateX(-160%);
+}
+
+.aircraft-carousel__slide--combined img {
+  width: calc(50% - 2rem);
+  max-height: none;
+}

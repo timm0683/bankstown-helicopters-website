@@ -94,7 +94,7 @@ thead th {
   flex: 0 0 104px;
   overflow: hidden;
   border-radius: 28px;
-  background: #f1eee9;
+  background: #262626;
   transition: flex-basis 450ms ease, background-color 450ms ease;
 }
 
@@ -136,6 +136,7 @@ thead th {
   font-weight: 500;
   line-height: 1;
   writing-mode: vertical-rl;
+  color:#ffffff;
 }
 
 .phase-card.is-open .phase-card__toggle {

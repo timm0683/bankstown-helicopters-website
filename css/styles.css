@@ -2038,3 +2038,7 @@ a {
 @media (max-width: 520px) {
   .site-footer__columns { grid-template-columns: 1fr; }
 }
+
+.student-resources {
+  display: none;
+}

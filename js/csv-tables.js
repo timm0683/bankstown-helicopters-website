@@ -159,6 +159,40 @@
         aircraftIndex >= 0 ? (values[aircraftIndex] || "").trim() : "R22";
       return aircraft.toLowerCase() === selectedAircraft.toLowerCase();
     });
+    const tuitionIndex = headings.findIndex(
+      (heading) => heading.trim().toLowerCase() === "tuition fee",
+    );
+    const gapFeeIndex = headings.findIndex(
+      (heading) => heading.trim().toLowerCase() === "gap fee",
+    );
+    const parseMoney = (value) =>
+      Number.parseFloat(String(value || "").replace(/[^0-9.-]/g, "")) || 0;
+    const formatMoney = (value) =>
+      new Intl.NumberFormat("en-AU", {
+        style: "currency",
+        currency: "AUD",
+      }).format(value);
+    const totalTuition = bodyRows.reduce(
+      (total, values) => total + parseMoney(values[tuitionIndex]),
+      0,
+    );
+    const totalGapFees = bodyRows.reduce(
+      (total, values) => total + parseMoney(values[gapFeeIndex]),
+      0,
+    );
+    const totalPackageCost = document.querySelector("#total-package-cost");
+    const outOfPocketExpenses = document.querySelector(
+      "#out-of-pocket-expenses",
+    );
+    if (totalPackageCost) {
+      totalPackageCost.textContent =
+        bodyRows.length > 0 ? formatMoney(totalTuition) : "—";
+    }
+    if (outOfPocketExpenses) {
+      outOfPocketExpenses.textContent =
+        bodyRows.length > 0 ? formatMoney(totalGapFees) : "—";
+    }
+
     container.replaceChildren();
 
     if (bodyRows.length === 0) {
@@ -324,14 +358,6 @@
       const description = document.querySelector("#aircraft-description");
       if (description) {
         description.textContent = aircraftDescriptions[selectedAircraft] || "";
-      }
-
-      document.querySelectorAll("[data-aircraft-image]").forEach((image) => {
-        image.hidden = !selectedAircraft.includes(image.dataset.aircraftImage);
-      });
-      const plus = document.querySelector("[data-aircraft-plus]");
-      if (plus) {
-        plus.hidden = selectedAircraft !== "R22 + R44";
       }
 
       if (latestCardContainer && latestCardRows) {

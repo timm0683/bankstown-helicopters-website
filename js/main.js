@@ -77,7 +77,10 @@ const heroPill = document.querySelector(".course-hero__qualification");
 function setHeroBackgroundHeight() {
   if (!heroHeading || !heroPill) return;
   const headingBottom = heroHeading.getBoundingClientRect().bottom + window.scrollY;
-  const pillTop = heroPill.getBoundingClientRect().top + window.scrollY;
+  const pillRect = heroPill.getBoundingClientRect();
+  const pillTop = pillRect.height
+    ? pillRect.top + window.scrollY
+    : headingBottom + 80;
   document.documentElement.style.setProperty(
     "--hero-bg-height",
     `${(headingBottom + pillTop) / 2}px`,

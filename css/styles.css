@@ -2042,3 +2042,8 @@ a {
 .student-resources {
   display: none;
 }
+
+.back-link,
+.course-hero__qualification {
+  display: none;
+}

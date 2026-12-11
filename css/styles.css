@@ -1801,3 +1801,36 @@ body {
   font-weight: 550;
   letter-spacing: -0.03em;
 }
+
+body::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: calc(10.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem));
+  background-image: url("../assets/images/hero-r44.svg");
+  background-position: center 38%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.site-header,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  body::before {
+    height: calc(13.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem));
+  }
+}
+
+@media (max-width: 620px) {
+  body::before {
+    height: calc(18.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem));
+  }
+}

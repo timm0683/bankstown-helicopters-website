@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bankstown Helicopters</title>
   <meta name="description" content="Bankstown Helicopters">
-  <link rel="stylesheet" href="css/styles.css?v=show-resources-1">
+  <link rel="stylesheet" href="css/styles.css?v=resources-under-apply-1">
   <style>
     .hero-background{position:absolute;z-index:0;top:0;left:0;display:block;width:100vw;height:var(--hero-bg-height,440px);object-fit:cover;object-position:center 53%;pointer-events:none}
     .site-header,main{position:relative;z-index:1}
     .back-link{background:#fff}
     .course-hero__qualification{border-color:#262626;background:#fff;color:#262626}
-    .student-resources{display:block}
+    .student-resources{display:block;width:min(480px,100%);margin:1.5rem auto 0 0;text-align:left}
     .back-link,.course-hero__qualification{display:none}
     .tuition-fees-schedule,.tuition-fees-schedule h3,.tuition-fees-schedule h4,.tuition-fees-schedule h5,.tuition-fees-schedule p,.tuition-fees-schedule li,.tuition-fees-schedule button{font-family:Arial,Helvetica,sans-serif}
   </style>
@@ -43,30 +43,6 @@
           <p class="course-hero__qualification">Commercial Pilot License - Helicopter</p>
         </div>
 
-        <aside class="student-resources" aria-labelledby="student-resources-heading">
-          <div class="student-resources__header">
-            <span class="student-resources__icon" aria-hidden="true">PDF</span>
-            <div>
-              <h2 id="student-resources-heading">Student resources</h2>
-              <p>PDF - [Term or date range]</p>
-            </div>
-          </div>
-          <p class="student-resources__intro">Course dates, session times and availability for both schools.</p>
-          <div class="student-resources__item">
-            <div>
-              <h3>Domestic Student Handbook</h3>
-              <p>Description</p>
-            </div>
-            <a href="#">Download PDF</a>
-          </div>
-          <div class="student-resources__item">
-            <div>
-              <h3>VET-Fee Help</h3>
-              <p>Description</p>
-            </div>
-            <a href="#">Download PDF</a>
-          </div>
-        </aside>
       </div>
     </div>
   </header>
@@ -126,6 +102,30 @@
           <p id="out-of-pocket-expenses" class="apply-card__out-of-pocket-value">—</p>
         </div>
       </div>
+      <aside class="student-resources" aria-labelledby="student-resources-heading">
+        <div class="student-resources__header">
+          <span class="student-resources__icon" aria-hidden="true">PDF</span>
+          <div>
+            <h2 id="student-resources-heading">Student resources</h2>
+            <p>PDF - [Term or date range]</p>
+          </div>
+        </div>
+        <p class="student-resources__intro">Course dates, session times and availability for both schools.</p>
+        <div class="student-resources__item">
+          <div>
+            <h3>Domestic Student Handbook</h3>
+            <p>Description</p>
+          </div>
+          <a href="#">Download PDF</a>
+        </div>
+        <div class="student-resources__item">
+          <div>
+            <h3>VET-Fee Help</h3>
+            <p>Description</p>
+          </div>
+          <a href="#">Download PDF</a>
+        </div>
+      </aside>
       <dialog id="apply-modal" class="apply-modal" aria-labelledby="apply-modal-title">
         <form id="apply-form" class="apply-form" method="dialog" novalidate>
           <div class="apply-form__header">

@@ -2051,3 +2051,9 @@ a {
 .student-resources {
   display: block;
 }
+
+.student-resources {
+  width: min(480px, 100%);
+  margin: 1.5rem auto 0 0;
+  text-align: left;
+}

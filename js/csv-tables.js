@@ -407,6 +407,16 @@
         );
       });
 
+      const optionHeadings = {
+        R22: "Budget",
+        "R22 + R44": "Best Value",
+        R44: "Premium",
+      };
+      const optionHeading = document.querySelector("#aircraft-option-heading");
+      if (optionHeading) {
+        optionHeading.textContent = optionHeadings[selectedAircraft] || "";
+      }
+
       const description = document.querySelector("#aircraft-description");
       if (description) {
         description.textContent = aircraftDescriptions[selectedAircraft] || "";

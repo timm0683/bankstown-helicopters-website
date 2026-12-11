@@ -1931,3 +1931,13 @@ a {
   background: #ffffff;
   color: #262626;
 }
+
+.tuition-fees-schedule,
+.tuition-fees-schedule h3,
+.tuition-fees-schedule h4,
+.tuition-fees-schedule h5,
+.tuition-fees-schedule p,
+.tuition-fees-schedule li,
+.tuition-fees-schedule button {
+  font-family: Arial, Helvetica, sans-serif;
+}

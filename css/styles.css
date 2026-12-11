@@ -1710,3 +1710,28 @@ body {
     top: clamp(300px, 31vw, 380px);
   }
 }
+
+.aircraft-filter-card__heading {
+  display: block;
+}
+
+.aircraft-filter-card__intro {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    top: clamp(330px, 34vw, 420px);
+  }
+
+  .aircraft-filter-card__heading {
+    margin-bottom: 2cqi;
+  }
+
+  .aircraft-filter-card__intro {
+    margin-bottom: 3cqi;
+    font-size: 3.8cqi;
+  }
+}

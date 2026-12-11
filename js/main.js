@@ -76,11 +76,11 @@ const heroPill = document.querySelector(".course-hero__qualification");
 
 function setHeroBackgroundHeight() {
   if (!heroHeading || !heroPill) return;
-  const pillRect = heroPill.getBoundingClientRect();
-  const pillMiddle = pillRect.top + window.scrollY + pillRect.height / 2;
+  const headingBottom = heroHeading.getBoundingClientRect().bottom + window.scrollY;
+  const pillTop = heroPill.getBoundingClientRect().top + window.scrollY;
   document.documentElement.style.setProperty(
     "--hero-bg-height",
-    `${pillMiddle}px`,
+    `${(headingBottom + pillTop) / 2}px`,
   );
 }
 

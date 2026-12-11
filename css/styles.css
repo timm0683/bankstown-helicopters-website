@@ -1859,3 +1859,51 @@ body::before {
 .hero-background {
   object-position: center 53%;
 }
+
+:root {
+  --accent: #f0b44e;
+  --accent-dark: #8a5a12;
+  --accent-soft: #fdf3df;
+  --green: #d99a2b;
+  --green-dark: #8a5a12;
+  --green-soft: #fdf3df;
+}
+
+.site-nav__cta,
+.apply-button,
+.apply-form__submit {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #262626;
+}
+
+.back-link,
+.course-hero__qualification {
+  border-color: var(--accent);
+}
+
+.student-resources__icon,
+.apply-card__totals {
+  background: var(--accent-soft);
+}
+
+.phase-card.is-open .phase-card__number,
+.aircraft-option-heading,
+.apply-card__total-label,
+.content-accordion button .content-accordion__reading-time,
+.important-information-total-time {
+  color: var(--accent-dark);
+}
+
+.content-accordion button .content-accordion__reading-time,
+.important-information-total-time {
+  background: var(--accent-soft);
+}
+
+a {
+  text-decoration-color: var(--accent);
+}
+
+:focus-visible {
+  outline-color: var(--accent);
+}

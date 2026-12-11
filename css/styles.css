@@ -443,7 +443,6 @@ thead th {
 }
 
 .content-accordion {
-  margin-top: 1.5rem;
   border-top: 1px solid #e5e1da;
 }
 
@@ -451,6 +450,7 @@ thead th {
   border-bottom: 1px solid #e5e1da;
 }
 
+.content-accordion h3,
 .content-accordion h4 {
   margin: 0;
 }

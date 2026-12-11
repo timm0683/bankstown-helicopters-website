@@ -155,8 +155,14 @@
           (values[columnIndex] || "").trim(),
         ]),
       );
-      const code = record["Unit of study code"] || `Phase ${index + 1}`;
-      const title = record["Unit of study Name"] || `Phase ${index + 1}`;
+      const normalizedRecord = Object.fromEntries(
+        Object.entries(record).map(([heading, value]) => [
+          heading.toLowerCase(),
+          value,
+        ]),
+      );
+      const code = normalizedRecord["unit study code"] || normalizedRecord["unit of study code"] || `Phase ${index + 1}`;
+      const title = normalizedRecord["unit of study name"] || `Phase ${index + 1}`;
       const details = phaseDetails[code] || (index === 0 ? phaseDetails.BK01 : {});
       const card = element("article", "phase-card");
       const panelId = `phase-panel-${code.toLowerCase()}`;
@@ -180,7 +186,7 @@
       panel.setAttribute("aria-labelledby", buttonId);
 
       const intro = element("div", "phase-card__intro");
-      if (record["Unit of study code"]) {
+      if (normalizedRecord["unit study code"] || normalizedRecord["unit of study code"]) {
         intro.append(element("p", "phase-card__code", `Unit study code: ${code}`));
       }
 

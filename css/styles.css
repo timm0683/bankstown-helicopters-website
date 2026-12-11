@@ -1855,3 +1855,7 @@ body::before {
 body::before {
   display: none;
 }
+
+.hero-background {
+  object-position: center 53%;
+}

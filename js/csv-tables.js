@@ -153,6 +153,7 @@
   }
 
   let selectedAircraft = "R22";
+  let selectedPhaseCode = null;
   let latestCardRows = null;
   let latestCardContainer = null;
 
@@ -235,12 +236,15 @@
       const panelId = `phase-panel-${code.toLowerCase()}`;
       const buttonId = `phase-button-${code.toLowerCase()}`;
 
-      if (index === 0) card.classList.add("is-open");
+      const isOpen = selectedPhaseCode
+        ? code === selectedPhaseCode
+        : index === 0;
+      if (isOpen) card.classList.add("is-open");
 
       const button = element("button", "phase-card__toggle");
       button.type = "button";
       button.id = buttonId;
-      button.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
       button.setAttribute("aria-controls", panelId);
       button.append(
         element("span", "phase-card__number", `${String(index + 1).padStart(2, "0")}.`),
@@ -294,6 +298,7 @@
       panel.append(intro, table);
 
       button.addEventListener("click", () => {
+        selectedPhaseCode = code;
         container.querySelectorAll(".phase-card").forEach((otherCard) => {
           const isSelected = otherCard === card;
           otherCard.classList.toggle("is-open", isSelected);

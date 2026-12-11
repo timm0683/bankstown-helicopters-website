@@ -2047,3 +2047,7 @@ a {
 .course-hero__qualification {
   display: none;
 }
+
+.student-resources {
+  display: block;
+}

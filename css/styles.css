@@ -1679,3 +1679,10 @@ body {
     left: calc(312px + 3rem + 2.5rem);
   }
 }
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    top: clamp(350px, 36vw, 410px);
+    bottom: auto;
+  }
+}

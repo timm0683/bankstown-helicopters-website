@@ -1834,3 +1834,7 @@ main {
     height: calc(18.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem));
   }
 }
+
+body::before {
+  height: var(--hero-bg-height, calc(10.95rem + clamp(3rem, 7vw, 5.5rem) + clamp(3rem, 7vw, 5rem) + clamp(3.25rem, 7vw, 5.75rem)));
+}

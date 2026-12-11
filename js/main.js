@@ -70,3 +70,20 @@ applyForm?.addEventListener("submit", (event) => {
   applyStatus.textContent =
     "The application form is ready, but it is not connected to a submission service yet.";
 });
+
+const heroHeading = document.querySelector(".course-hero h1");
+const heroPill = document.querySelector(".course-hero__qualification");
+
+function setHeroBackgroundHeight() {
+  if (!heroHeading || !heroPill) return;
+  const headingBottom = heroHeading.getBoundingClientRect().bottom + window.scrollY;
+  const pillTop = heroPill.getBoundingClientRect().top + window.scrollY;
+  document.documentElement.style.setProperty(
+    "--hero-bg-height",
+    `${(headingBottom + pillTop) / 2}px`,
+  );
+}
+
+setHeroBackgroundHeight();
+window.addEventListener("resize", setHeroBackgroundHeight);
+if (document.fonts?.ready) document.fonts.ready.then(setHeroBackgroundHeight);

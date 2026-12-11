@@ -943,3 +943,17 @@ thead th {
     transition: none;
   }
 }
+
+
+.aircraft-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.aircraft-option__heading {
+  color: #262626;
+  font-weight: 700;
+  line-height: 1.2;
+}

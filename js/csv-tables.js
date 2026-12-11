@@ -63,7 +63,6 @@
 
   const phaseDetails = {
     BK01: {
-      model: "R22",
       subjects: [
         ["AVIF0023", "Apply aircraft safety procedures"],
         ["AVIE006", "Manage aircraft radio communication"],
@@ -144,9 +143,34 @@
     return node;
   }
 
+  let selectedAircraft = "R22";
+  let latestCardRows = null;
+  let latestCardContainer = null;
+
   function renderCards(container, rows) {
-    const [headings, ...bodyRows] = rows;
+    latestCardContainer = container;
+    latestCardRows = rows;
+    const [headings, ...allBodyRows] = rows;
+    const aircraftIndex = headings.findIndex(
+      (heading) => heading.trim().toLowerCase() === "aircraft",
+    );
+    const bodyRows = allBodyRows.filter((values) => {
+      const aircraft =
+        aircraftIndex >= 0 ? (values[aircraftIndex] || "").trim() : "R22";
+      return aircraft.toLowerCase() === selectedAircraft.toLowerCase();
+    });
     container.replaceChildren();
+
+    if (bodyRows.length === 0) {
+      container.append(
+        element(
+          "p",
+          "phase-loading",
+          `No ${selectedAircraft} phase prices are available yet.`,
+        ),
+      );
+      return;
+    }
 
     bodyRows.forEach((values, index) => {
       const record = Object.fromEntries(
@@ -196,12 +220,6 @@
           list.append(element("li", "", `${subjectCode}: ${subjectName}`));
         });
         intro.append(list);
-      }
-
-      if (details.model) {
-        intro.append(
-          element("p", "phase-card__model", `Models used: ${details.model}`),
-        );
       }
 
       const table = element("table", "phase-card__table");
@@ -285,6 +303,21 @@
       );
     }
   }
+
+  document.querySelectorAll("[data-aircraft-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedAircraft = button.dataset.aircraftFilter;
+      document.querySelectorAll("[data-aircraft-filter]").forEach((otherButton) => {
+        otherButton.setAttribute(
+          "aria-pressed",
+          otherButton === button ? "true" : "false",
+        );
+      });
+      if (latestCardContainer && latestCardRows) {
+        renderCards(latestCardContainer, latestCardRows);
+      }
+    });
+  });
 
   document
     .querySelectorAll("table[data-csv-table]")

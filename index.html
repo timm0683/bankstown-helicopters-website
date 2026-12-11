@@ -22,6 +22,14 @@
   <main class="container">
     <section class="phase-section" aria-labelledby="phase-heading">
       <h2 id="phase-heading" class="visually-hidden">Course phases</h2>
+      <div class="aircraft-filter-card">
+        <p class="aircraft-filter-card__label">Helicopter type</p>
+        <div class="aircraft-filter" role="group" aria-label="Filter prices by helicopter type">
+          <button type="button" data-aircraft-filter="R22" aria-pressed="true">R22</button>
+          <button type="button" data-aircraft-filter="R22 and R44" aria-pressed="false">R22 and R44</button>
+          <button type="button" data-aircraft-filter="R44" aria-pressed="false">R44</button>
+        </div>
+      </div>
       <div
         class="phase-accordion"
         data-csv-cards

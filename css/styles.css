@@ -257,3 +257,55 @@ thead th {
 .phase-card.is-open .phase-card__title {
   color: #262626;
 }
+
+.aircraft-filter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgb(23 32 42 / 8%);
+}
+
+.aircraft-filter-card__label {
+  margin: 0;
+  color: #262626;
+  font-weight: 700;
+}
+
+.aircraft-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.aircraft-filter button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #d8d2c9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aircraft-filter button[aria-pressed="true"] {
+  border-color: #262626;
+  background: #262626;
+  color: #ffffff;
+}
+
+.aircraft-filter button:focus-visible {
+  outline: 3px solid #262626;
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  .aircraft-filter-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

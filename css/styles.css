@@ -769,3 +769,28 @@ thead th {
     grid-template-columns: 1fr;
   }
 }
+
+
+.content-accordion__panel h5 {
+  margin: 1.5rem 0 0.75rem;
+  color: #262626;
+  font-size: 1.05rem;
+}
+
+.content-accordion__panel ul,
+.content-accordion__panel ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.35rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.content-accordion__panel li + li {
+  margin-top: 0.5rem;
+}
+
+.content-accordion__panel p + p,
+.content-accordion__panel ul + p,
+.content-accordion__panel ol + p {
+  margin-top: 1rem;
+}

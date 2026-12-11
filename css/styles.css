@@ -2072,3 +2072,7 @@ a {
 .hero-background {
   display: none;
 }
+
+.course-hero__qualification {
+  border: none;
+}

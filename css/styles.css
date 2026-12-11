@@ -491,10 +491,26 @@ thead th {
   margin-top: 1rem;
 }
 
-.apply-action {
+.apply-card {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgb(23 32 42 / 8%);
+}
+
+.general-enquiry-button {
+  padding: 0.85rem 2rem;
+  border: 1px solid #262626;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .apply-button,
@@ -721,6 +737,7 @@ thead th {
 }
 
 .apply-button:focus-visible,
+.general-enquiry-button:focus-visible,
 .apply-form button:focus-visible,
 .apply-text-field input:focus-visible,
 .apply-text-field textarea:focus-visible {

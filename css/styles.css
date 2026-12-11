@@ -252,3 +252,8 @@ thead th {
     transition: none;
   }
 }
+
+.phase-card.is-open .phase-card__number,
+.phase-card.is-open .phase-card__title {
+  color: #262626;
+}

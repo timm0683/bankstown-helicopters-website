@@ -20,26 +20,14 @@
   </header>
 
   <main class="container">
-    <section aria-labelledby="example-table-heading">
-        <p>BK01</p>
-      <h2 id="example-table-heading">Phase 1</h2>
-  
-
-      <div class="table-wrap">
-        <table data-csv-table data-table-id="exampleTable" data-table-layout="labels" data-row="BK01">
-          <caption>Robinson R22</caption>
-          <h3>SUBJECTS</h3>
-          <ul>
-            <li>Apply Aircraft saftey proceedures<br>AVIF0023</li>
-            <li>Manage Aircraft radio cummunication<br>AVIE006</li>
-            <li>Operate at a controlled aerodrome<br>AVIT0037</li>
-            <li>Operate helicopter solo in the Circuit<br>AVIY0089</li>
-          </ul>
-          <thead></thead>
-          <tbody>
-            <tr><td>Loading table…</td></tr>
-          </tbody>
-        </table>
+    <section class="phase-section" aria-labelledby="phase-heading">
+      <h2 id="phase-heading" class="visually-hidden">Course phases</h2>
+      <div
+        class="phase-accordion"
+        data-csv-cards
+        data-table-id="exampleTable"
+        aria-live="polite">
+        <p class="phase-loading">Loading course phases…</p>
       </div>
     </section>
   </main>

@@ -61,6 +61,30 @@
     return rows.filter((csvRow) => csvRow.some((cell) => cell.trim() !== ""));
   }
 
+  const phaseDetails = {
+    BK01: {
+      model: "R22",
+      subjects: [
+        ["AVIF0023", "Apply aircraft safety procedures"],
+        ["AVIE006", "Manage aircraft radio communication"],
+        ["AVIT0037", "Operate at a controlled aerodrome"],
+        ["AVIY0089", "Operate helicopter solo in the circuit area"],
+      ],
+    },
+  };
+
+  const displayLabels = {
+    "Commencement Date": "Start date",
+    "Census Day": "Census day",
+    "Expected Completion Date": "Completion date",
+    "Tuition fee": "Tuition fee",
+    "VSL deffered amount": "VSL deferred amount",
+    "VSL deferred amount": "VSL deferred amount",
+    "Loan Fee": "Loan fee",
+    "Total VSL debt": "Total VSL debt",
+    "Gap Fee": "Gap fee",
+  };
+
   function renderTable(table, rows) {
     const thead = table.querySelector("thead") || table.createTHead();
     const tbody = table.querySelector("tbody") || table.createTBody();
@@ -75,20 +99,129 @@
     }
 
     const [headings, ...bodyRows] = rows;
+    const selectedRows = table.dataset.row
+      ? bodyRows.filter((values) => (values[0] || "").trim() === table.dataset.row)
+      : bodyRows;
 
-headings.forEach((heading, columnIndex) => {
-  const row = tbody.insertRow();
+    if (table.dataset.tableLayout === "labels") {
+      headings.forEach((heading, columnIndex) => {
+        const row = tbody.insertRow();
+        const label = document.createElement("th");
+        label.scope = "row";
+        label.textContent = heading.trim();
+        row.appendChild(label);
 
-  const label = document.createElement("th");
-  label.scope = "row";
-  label.textContent = heading.trim();
-  row.appendChild(label);
+        selectedRows.forEach((values) => {
+          const cell = row.insertCell();
+          cell.textContent = (values[columnIndex] || "").trim();
+        });
+      });
+      return;
+    }
 
-  bodyRows.forEach((values) => {
-    const cell = row.insertCell();
-    cell.textContent = (values[columnIndex] || "").trim();
-  });
-});
+    const headingRow = thead.insertRow();
+    headings.forEach((heading) => {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = heading.trim();
+      headingRow.appendChild(cell);
+    });
+
+    selectedRows.forEach((values) => {
+      const row = tbody.insertRow();
+      headings.forEach((_, columnIndex) => {
+        const cell = row.insertCell();
+        cell.textContent = (values[columnIndex] || "").trim();
+      });
+    });
+  }
+
+  function element(tagName, className, text) {
+    const node = document.createElement(tagName);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function renderCards(container, rows) {
+    const [headings, ...bodyRows] = rows;
+    container.replaceChildren();
+
+    bodyRows.forEach((values, index) => {
+      const record = Object.fromEntries(
+        headings.map((heading, columnIndex) => [
+          heading.trim(),
+          (values[columnIndex] || "").trim(),
+        ]),
+      );
+      const code = record["Unit of study code"] || `Phase ${index + 1}`;
+      const title = record["Unit of study Name"] || `Phase ${index + 1}`;
+      const details = phaseDetails[code] || {};
+      const card = element("article", "phase-card");
+      const panelId = `phase-panel-${code.toLowerCase()}`;
+      const buttonId = `phase-button-${code.toLowerCase()}`;
+
+      if (index === 0) card.classList.add("is-open");
+
+      const button = element("button", "phase-card__toggle");
+      button.type = "button";
+      button.id = buttonId;
+      button.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+      button.setAttribute("aria-controls", panelId);
+      button.append(
+        element("span", "phase-card__number", `${String(index + 1).padStart(2, "0")}.`),
+        element("span", "phase-card__title", title),
+      );
+
+      const panel = element("div", "phase-card__panel");
+      panel.id = panelId;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-labelledby", buttonId);
+
+      const intro = element("div", "phase-card__intro");
+      intro.append(element("p", "phase-card__code", `Unit study code: ${code}`));
+
+      if (details.subjects?.length) {
+        const list = element("ul", "phase-card__subjects");
+        details.subjects.forEach(([subjectCode, subjectName]) => {
+          list.append(element("li", "", `${subjectCode}: ${subjectName}`));
+        });
+        intro.append(list);
+      }
+
+      if (details.model) {
+        intro.append(
+          element("p", "phase-card__model", `Models used: ${details.model}`),
+        );
+      }
+
+      const table = element("table", "phase-card__table");
+      const tbody = document.createElement("tbody");
+      Object.entries(displayLabels).forEach(([csvLabel, label]) => {
+        if (!(csvLabel in record)) return;
+        const row = tbody.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        row.appendChild(heading);
+        row.insertCell().textContent = record[csvLabel];
+      });
+      table.append(tbody);
+      panel.append(intro, table);
+
+      button.addEventListener("click", () => {
+        container.querySelectorAll(".phase-card").forEach((otherCard) => {
+          const isSelected = otherCard === card;
+          otherCard.classList.toggle("is-open", isSelected);
+          otherCard
+            .querySelector(".phase-card__toggle")
+            .setAttribute("aria-expanded", isSelected ? "true" : "false");
+        });
+      });
+
+      card.append(button, panel);
+      container.append(card);
+    });
   }
 
   async function fetchCsv(source) {
@@ -116,14 +249,14 @@ headings.forEach((heading, columnIndex) => {
     ].filter((source, index, sources) => source && sources.indexOf(source) === index);
   }
 
-  async function loadTable(table) {
-    const sources = tableSources(table);
+  async function loadCsv(elementNode, render) {
+    const sources = tableSources(elementNode);
     if (sources.length === 0) return;
 
     let lastError;
     for (const source of sources) {
       try {
-        renderTable(table, await fetchCsv(source));
+        render(elementNode, await fetchCsv(source));
         return;
       } catch (error) {
         lastError = error;
@@ -132,12 +265,22 @@ headings.forEach((heading, columnIndex) => {
     }
 
     console.error(lastError);
-    const tbody = table.querySelector("tbody") || table.createTBody();
-    tbody.replaceChildren();
-    const row = tbody.insertRow();
-    const cell = row.insertCell();
-    cell.textContent = "Table data could not be loaded.";
+    if (elementNode.matches("table")) {
+      const tbody = elementNode.querySelector("tbody") || elementNode.createTBody();
+      tbody.replaceChildren();
+      const row = tbody.insertRow();
+      row.insertCell().textContent = "Table data could not be loaded.";
+    } else {
+      elementNode.replaceChildren(
+        element("p", "phase-loading", "Course phase data could not be loaded."),
+      );
+    }
   }
 
-  document.querySelectorAll("table[data-csv-table]").forEach(loadTable);
+  document
+    .querySelectorAll("table[data-csv-table]")
+    .forEach((table) => loadCsv(table, renderTable));
+  document
+    .querySelectorAll("[data-csv-cards]")
+    .forEach((container) => loadCsv(container, renderCards));
 })();

@@ -1661,3 +1661,21 @@ body {
     line-height: 1.45;
   }
 }
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    transition: left 450ms ease;
+  }
+
+  .phase-section:has(.phase-card:nth-child(2).is-open) .aircraft-filter-card {
+    left: calc(104px + 1rem + 2.5rem);
+  }
+
+  .phase-section:has(.phase-card:nth-child(3).is-open) .aircraft-filter-card {
+    left: calc(208px + 2rem + 2.5rem);
+  }
+
+  .phase-section:has(.phase-card:nth-child(4).is-open) .aircraft-filter-card {
+    left: calc(312px + 3rem + 2.5rem);
+  }
+}

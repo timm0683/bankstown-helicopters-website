@@ -279,7 +279,7 @@ thead th {
 
 .aircraft-filter-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
   margin-bottom: 1rem;
@@ -303,7 +303,7 @@ thead th {
   line-height: 1.55;
 }
 
-.aircraft-filter-card__totals {
+.apply-card__totals {
   justify-self: end;
   min-width: min(100%, 320px);
   padding: 1.5rem;
@@ -312,7 +312,7 @@ thead th {
   text-align: right;
 }
 
-.aircraft-filter-card__total-label {
+.apply-card__total-label {
   margin: 0;
   color: #4b5563;
   font-size: 0.9rem;
@@ -321,7 +321,7 @@ thead th {
   text-transform: uppercase;
 }
 
-.aircraft-filter-card__total-value {
+.apply-card__total-value {
   margin: 0.35rem 0 1.5rem;
   color: #262626;
   font-size: clamp(2.25rem, 5vw, 3.75rem);
@@ -329,7 +329,7 @@ thead th {
   line-height: 1;
 }
 
-.aircraft-filter-card__out-of-pocket-value {
+.apply-card__out-of-pocket-value {
   margin: 0.35rem 0 0;
   color: #262626;
   font-size: 1.75rem;
@@ -369,7 +369,7 @@ thead th {
     grid-template-columns: 1fr;
   }
 
-  .aircraft-filter-card__totals {
+  .apply-card__totals {
     justify-self: stretch;
     text-align: left;
   }
@@ -492,9 +492,10 @@ thead th {
 }
 
 .apply-card {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 1rem;
   margin-top: 1rem;
   padding: 1.25rem 1.5rem;
   border-radius: 14px;
@@ -746,6 +747,15 @@ thead th {
 }
 
 @media (max-width: 820px) {
+  .apply-card {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-card__totals {
+    justify-self: stretch;
+    text-align: left;
+  }
+
   .apply-form {
     padding: 1.25rem;
   }

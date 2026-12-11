@@ -1735,3 +1735,9 @@ body {
     font-size: 3.8cqi;
   }
 }
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    top: clamp(310px, calc(34vw - 20px), 400px);
+  }
+}

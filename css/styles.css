@@ -1573,3 +1573,91 @@ body {
   width: calc(50% - 2rem);
   max-height: none;
 }
+
+@media (min-width: 821px) {
+  .phase-section {
+    position: relative;
+  }
+
+  .phase-accordion {
+    min-height: clamp(620px, 58vw, 700px);
+  }
+
+  .aircraft-filter-card {
+    position: absolute;
+    z-index: 5;
+    bottom: 2rem;
+    left: 2.5rem;
+    width: clamp(300px, 34%, 410px);
+    margin: 0;
+    padding: 0;
+    container-type: inline-size;
+  }
+
+  .aircraft-filter-card__copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .aircraft-filter-card__heading {
+    margin-bottom: 3cqi;
+    font-size: 7cqi;
+  }
+
+  .aircraft-carousel {
+    width: 72%;
+    height: 34cqi;
+    aspect-ratio: auto;
+    margin-bottom: 4cqi;
+  }
+
+  .aircraft-carousel__slide {
+    padding: 0;
+  }
+
+  .aircraft-carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .aircraft-carousel__slide--combined {
+    left: 0;
+    width: 100%;
+    padding: 0;
+    transform: translateX(110%);
+  }
+
+  .aircraft-carousel__slide--combined.is-active {
+    transform: translateX(0);
+  }
+
+  .aircraft-carousel__slide--combined.is-leaving {
+    transform: translateX(-110%);
+  }
+
+  .aircraft-carousel__slide--combined img {
+    width: calc(50% - 1rem);
+  }
+
+  .aircraft-filter {
+    justify-content: flex-start;
+    gap: 2cqi;
+  }
+
+  .aircraft-filter button {
+    padding: 2.2cqi 4cqi;
+    font-size: 3.8cqi;
+  }
+
+  .aircraft-option-heading {
+    margin-top: 3cqi;
+    font-size: 5cqi;
+  }
+
+  .aircraft-filter-card__description {
+    margin: 2cqi 0 0;
+    font-size: 3.8cqi;
+    line-height: 1.45;
+  }
+}

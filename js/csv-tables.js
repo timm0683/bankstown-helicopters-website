@@ -80,9 +80,18 @@
     "Tuition fee": "Tuition fee",
     "VSL deffered amount": "VSL deferred amount",
     "VSL deferred amount": "VSL deferred amount",
-    "Loan Fee": "Loan fee",
+    "Loan Fee": "VSL Loan Fee",
     "Total VSL debt": "Total VSL debt",
     "Gap Fee": "Gap fee",
+  };
+
+  const headingTooltips = {
+    "Census Day":
+      "the last day students can submit their eCAF to apply for VSL for that Unit of Study, or the last day students can withdraw their enrolment without incurring a debt for that Unit of Study.",
+    "Gap Fee":
+      "any out-of-pocket tuition fees payable by the student that will not be covered by a VSL.",
+    "Loan Fee":
+      "A loan fee of 20% applies to VSL for all courses other than state or territory subsidised courses. The loan fee will not contribute to your HELP balance but will be included in your VETSL debt.",
   };
 
   function renderTable(table, rows) {
@@ -263,7 +272,21 @@
         const row = tbody.insertRow();
         const heading = document.createElement("th");
         heading.scope = "row";
-        heading.textContent = label;
+        heading.append(document.createTextNode(label));
+        if (headingTooltips[csvLabel]) {
+          const tooltipButton = element("button", "heading-tooltip__button", "?");
+          tooltipButton.type = "button";
+          tooltipButton.setAttribute("aria-label", `More information about ${label}`);
+          tooltipButton.setAttribute("aria-expanded", "false");
+          const tooltip = element(
+            "span",
+            "heading-tooltip__content",
+            headingTooltips[csvLabel],
+          );
+          tooltip.setAttribute("role", "tooltip");
+          tooltip.hidden = true;
+          heading.append(" ", tooltipButton, tooltip);
+        }
         row.appendChild(heading);
         row.insertCell().textContent = record[csvLabel];
       });
@@ -337,6 +360,19 @@
       );
     }
   }
+
+  document.addEventListener("click", (event) => {
+    const tooltipButton = event.target.closest(".heading-tooltip__button");
+    document.querySelectorAll(".heading-tooltip__button").forEach((button) => {
+      const tooltip = button.parentElement.querySelector(
+        ".heading-tooltip__content",
+      );
+      const shouldShow =
+        button === tooltipButton && button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", shouldShow ? "true" : "false");
+      if (tooltip) tooltip.hidden = !shouldShow;
+    });
+  });
 
   const aircraftDescriptions = {
     R22: "Train in the Robinson R22, a light two-seat helicopter that helps you build precise handling and strong core flying skills.",

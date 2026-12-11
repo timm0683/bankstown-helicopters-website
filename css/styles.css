@@ -357,3 +357,68 @@ thead th {
 }
 
 
+
+.tuition-fees-schedule {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgb(23 32 42 / 8%);
+}
+
+.tuition-fees-schedule h3 {
+  margin: 0 0 0.75rem;
+  color: #262626;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tuition-fees-schedule p {
+  max-width: 70rem;
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.phase-card__table th {
+  position: relative;
+}
+
+.heading-tooltip__button {
+  display: inline-grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.25rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #262626;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.heading-tooltip__button:focus-visible {
+  outline: 3px solid #262626;
+  outline-offset: 2px;
+}
+
+.heading-tooltip__content {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  width: min(18rem, 70vw);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #262626;
+  box-shadow: 0 12px 30px rgb(23 32 42 / 25%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+}

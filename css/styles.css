@@ -1378,3 +1378,189 @@ main {
     align-items: stretch;
   }
 }
+
+/* Align GitHub with the Belver-style preview. */
+:root {
+  --ink: #0d0f0c;
+  --paper: #f4f5ef;
+  --acid: #dce8c2;
+  --muted: #b9bcb2;
+  --line: #343832;
+  font-family: Poppins, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-header {
+  background: var(--ink);
+}
+
+.site-header::after {
+  right: -5rem;
+  bottom: -9rem;
+  border: 0;
+  background: var(--acid);
+  box-shadow: none;
+}
+
+.eyebrow {
+  border-color: var(--acid);
+  background: var(--acid);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.site-header h1::after,
+.aircraft-filter-card__heading::after,
+.important-information-heading::after,
+.apply-card__copy h3::after {
+  color: var(--acid);
+  content: ".";
+}
+
+.site-header p:last-child {
+  color: var(--muted);
+}
+
+.aircraft-filter-card {
+  border-top-color: var(--paper);
+  border-bottom-color: var(--line);
+}
+
+.aircraft-filter-card__heading,
+.important-information-heading {
+  color: var(--paper);
+}
+
+.aircraft-carousel {
+  border-color: var(--paper);
+  background: #cdcdcd;
+  box-shadow: 1rem 1rem 0 var(--acid);
+}
+
+.aircraft-filter button {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.aircraft-filter button[aria-pressed="true"] {
+  border-color: var(--acid);
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.aircraft-filter-card__description {
+  color: #d7d9d1;
+}
+
+.phase-card {
+  border: 1px solid var(--line);
+  background: #171a16;
+}
+
+.phase-card.is-open {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0.75rem 0.75rem 0 var(--acid);
+}
+
+.phase-card__number {
+  color: var(--acid);
+}
+
+.phase-card.is-open .phase-card__number {
+  color: #5d741f;
+}
+
+.apply-card {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.apply-card__copy h3 {
+  color: var(--ink);
+}
+
+.apply-card__copy h3::after {
+  color: var(--ink);
+}
+
+.apply-card__copy p {
+  color: #343832;
+}
+
+.apply-card__totals {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.apply-card__total-label {
+  color: var(--muted);
+}
+
+.apply-card__total-value,
+.apply-card__out-of-pocket-value {
+  color: var(--paper);
+}
+
+.apply-button {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.general-enquiry-button {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.important-information-subheading {
+  color: var(--muted);
+}
+
+.content-accordion {
+  border-top-color: var(--paper);
+}
+
+.content-accordion__item {
+  border-bottom-color: var(--line);
+  background: transparent;
+}
+
+.content-accordion button {
+  color: var(--paper);
+}
+
+.content-accordion__panel,
+.content-accordion__panel p,
+.content-accordion__panel ul,
+.content-accordion__panel ol {
+  color: #d7d9d1;
+}
+
+.content-accordion__panel h5 {
+  color: var(--paper);
+}
+
+.content-accordion__reading-time {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+.apply-modal {
+  background: var(--paper);
+}
+
+.apply-form__submit {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.toggle-group input:checked + span {
+  background: var(--acid);
+}

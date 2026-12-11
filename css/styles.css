@@ -816,3 +816,14 @@ thead th {
   font-weight: 500;
   white-space: nowrap;
 }
+
+
+.important-information-total-time {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #f6f5f3;
+  color: #4b5563;
+  font-size: 0.9rem;
+}

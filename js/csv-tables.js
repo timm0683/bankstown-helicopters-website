@@ -156,7 +156,7 @@
       );
       const code = record["Unit of study code"] || `Phase ${index + 1}`;
       const title = record["Unit of study Name"] || `Phase ${index + 1}`;
-      const details = phaseDetails[code] || {};
+      const details = phaseDetails[code] || (index === 0 ? phaseDetails.BK01 : {});
       const card = element("article", "phase-card");
       const panelId = `phase-panel-${code.toLowerCase()}`;
       const buttonId = `phase-button-${code.toLowerCase()}`;
@@ -179,7 +179,9 @@
       panel.setAttribute("aria-labelledby", buttonId);
 
       const intro = element("div", "phase-card__intro");
-      intro.append(element("p", "phase-card__code", `Unit study code: ${code}`));
+      if (record["Unit of study code"]) {
+        intro.append(element("p", "phase-card__code", `Unit study code: ${code}`));
+      }
 
       if (details.subjects?.length) {
         const list = element("ul", "phase-card__subjects");

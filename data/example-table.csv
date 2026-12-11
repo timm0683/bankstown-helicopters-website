@@ -1,5 +1,2 @@
-Unit of study code,Unit of study Name,Commencement Date,Census Day,Expected Completion Date,Tuition fee,VSL deffered amount,Loan Fee,Total VSL debt,Gap Fee
-BK01,Phase 1,25/01/2027,12/02/2027,26/03/2027,"$23,579","$23,579","$4,715.92","$28,295.52",$0.00
-BK02,Phase 2,29/03/2027,16/04/2027,28/05/2027,"$23,579","$23,579","$4,715.92","$28,295.52",$0.00
-BK03,Phase 3,31/05,18/06/2027,30/07/2027,"$23,579","$23,579","$4,715.92","$28,295.52",$0.00
-BK04,Phase 4,02/08/2027,20/08/2027,24/09/2027,"$23,579","$23,579","$4,715.92","$28,295.52",$0.00
+Commencement Date,Census Day,Expected Completion Date,Tuition fee,VSL deffered amount,Loan Fee,Total VSL debt,Gap Fee
+25/01/2027,12/02/2027,26/03/2027,"$23,579","$23,579","$4,716","$28,296","$1,000.00"

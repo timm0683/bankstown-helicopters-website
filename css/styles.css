@@ -1534,3 +1534,8 @@ main {
     gap: 0.5rem;
   }
 }
+
+.aircraft-carousel {
+  border: 0;
+  background: transparent;
+}

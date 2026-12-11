@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 180" role="img" aria-label="Robinson R44 side view">
+  <g fill="none" stroke="#262626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 32h285"/>
+    <path d="M170 32v30"/>
+    <path d="M313 32l39-21M352 11v52"/>
+    <path d="M232 80l116-17"/>
+    <path d="M88 145h190M112 120l-16 25M238 120l22 25"/>
+  </g>
+  <path d="M48 106c0-29 28-49 70-49h76c35 0 58 21 58 46 0 20-19 32-48 32H94c-27 0-46-12-46-29Z" fill="#7fb069" stroke="#262626" stroke-width="7"/>
+  <path d="M70 104c2-21 23-36 54-38v50H84c-9 0-15-5-14-12Z" fill="#bfe3ea" stroke="#262626" stroke-width="6"/>
+  <path d="M139 66h38v50h-38Z" fill="#dff3f7" stroke="#262626" stroke-width="6"/>
+  <path d="M192 66h8c24 0 40 14 40 34h-48Z" fill="#dff3f7" stroke="#262626" stroke-width="6"/>
+  <circle cx="68" cy="118" r="7" fill="#262626"/>
+  <path d="M48 121h204" stroke="#262626" stroke-width="6"/>
+  <text x="171" y="129" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#262626">R44</text>
+</svg>

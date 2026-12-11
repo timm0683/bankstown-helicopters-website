@@ -23,11 +23,21 @@
     <section class="phase-section" aria-labelledby="phase-heading">
       <h2 id="phase-heading" class="visually-hidden">Course phases</h2>
       <div class="aircraft-filter-card">
-        <p class="aircraft-filter-card__label">Helicopter type</p>
-        <div class="aircraft-filter" role="group" aria-label="Filter prices by helicopter type">
-          <button type="button" data-aircraft-filter="R22" aria-pressed="true">R22</button>
-          <button type="button" data-aircraft-filter="R22 + R44" aria-pressed="false">R22 + R44</button>
-          <button type="button" data-aircraft-filter="R44" aria-pressed="false">R44</button>
+        <div class="aircraft-filter-card__copy">
+          <h3 class="aircraft-filter-card__heading">Choose your aircraft</h3>
+          <div class="aircraft-filter" role="group" aria-label="Filter prices by helicopter type">
+            <button type="button" data-aircraft-filter="R22" aria-pressed="true">R22</button>
+            <button type="button" data-aircraft-filter="R22 + R44" aria-pressed="false">R22 + R44</button>
+            <button type="button" data-aircraft-filter="R44" aria-pressed="false">R44</button>
+          </div>
+          <p id="aircraft-description" class="aircraft-filter-card__description" aria-live="polite">
+            Train in the Robinson R22, a light two-seat helicopter that helps you build precise handling and strong core flying skills.
+          </p>
+        </div>
+        <div class="aircraft-filter-card__visual" aria-hidden="true">
+          <img data-aircraft-image="R22" src="assets/images/r22.svg" alt="">
+          <span data-aircraft-plus hidden>+</span>
+          <img data-aircraft-image="R44" src="assets/images/r44.svg" alt="" hidden>
         </div>
       </div>
       <div

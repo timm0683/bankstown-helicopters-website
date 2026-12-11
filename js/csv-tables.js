@@ -304,6 +304,13 @@
     }
   }
 
+  const aircraftDescriptions = {
+    R22: "Train in the Robinson R22, a light two-seat helicopter that helps you build precise handling and strong core flying skills.",
+    "R22 + R44":
+      "Split your training between the R22 and R44, building core handling skills while gaining experience in a larger four-seat helicopter.",
+    R44: "Train in the Robinson R44, a larger four-seat helicopter with more cabin space and a different feel in the air.",
+  };
+
   document.querySelectorAll("[data-aircraft-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedAircraft = button.dataset.aircraftFilter;
@@ -313,6 +320,20 @@
           otherButton === button ? "true" : "false",
         );
       });
+
+      const description = document.querySelector("#aircraft-description");
+      if (description) {
+        description.textContent = aircraftDescriptions[selectedAircraft] || "";
+      }
+
+      document.querySelectorAll("[data-aircraft-image]").forEach((image) => {
+        image.hidden = !selectedAircraft.includes(image.dataset.aircraftImage);
+      });
+      const plus = document.querySelector("[data-aircraft-plus]");
+      if (plus) {
+        plus.hidden = selectedAircraft !== "R22 + R44";
+      }
+
       if (latestCardContainer && latestCardRows) {
         renderCards(latestCardContainer, latestCardRows);
       }

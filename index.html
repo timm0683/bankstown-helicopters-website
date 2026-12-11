@@ -6,6 +6,12 @@
   <title>Bankstown Helicopters</title>
   <meta name="description" content="Bankstown Helicopters">
   <link rel="stylesheet" href="css/styles.css?v=hero-position-revert-2">
+  <style>
+    .hero-background{position:absolute;z-index:0;top:0;left:0;display:block;width:100vw;height:var(--hero-bg-height,440px);object-fit:cover;object-position:center 53%;pointer-events:none}
+    .site-header,main{position:relative;z-index:1}
+    .back-link{background:#fff}
+    .course-hero__qualification{border-color:#f0b44e;background:#f0b44e;color:#262626}
+  </style>
   <script src="js/site-config.js" defer></script>
   <script src="js/csv-tables.js" defer></script>
   <script src="js/main.js?v=hero-position-revert-2" defer></script>
@@ -387,5 +393,20 @@
       <p>Add approved legal and compliance information here.</p>
     </div>
   </footer>
+  <script>
+    (() => {
+      const heading = document.querySelector(".course-hero h1");
+      const pill = document.querySelector(".course-hero__qualification");
+      const setHeight = () => {
+        if (!heading || !pill) return;
+        const bottom = heading.getBoundingClientRect().bottom + window.scrollY;
+        const top = pill.getBoundingClientRect().top + window.scrollY;
+        document.documentElement.style.setProperty("--hero-bg-height", `${(bottom + top) / 2}px`);
+      };
+      setHeight();
+      window.addEventListener("resize", setHeight);
+      if (document.fonts?.ready) document.fonts.ready.then(setHeight);
+    })();
+  </script>
 </body>
 </html>

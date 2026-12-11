@@ -1030,7 +1030,7 @@ main {
 
 .aircraft-filter-card {
   margin-bottom: 2rem;
-  padding: clamp(1rem, 3vw, 4rem) 1rem;
+  padding: clamp(0rem, 2vw, 2rem) 1rem;
   border: 1px solid var(--line);
   border-radius: 1.5rem;
   background: #ffffff;

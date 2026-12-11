@@ -8,13 +8,13 @@ document.querySelectorAll("[data-accordion-button]").forEach((button) => {
         otherButton.getAttribute("aria-controls"),
       );
       otherButton.setAttribute("aria-expanded", "false");
-      otherButton.querySelector("span").textContent = "+";
+      otherButton.querySelector('span[aria-hidden="true"]').textContent = "+";
       if (otherPanel) otherPanel.hidden = true;
     });
 
     if (!isExpanded && panel) {
       button.setAttribute("aria-expanded", "true");
-      button.querySelector("span").textContent = "−";
+      button.querySelector('span[aria-hidden="true"]').textContent = "−";
       panel.hidden = false;
     }
   });

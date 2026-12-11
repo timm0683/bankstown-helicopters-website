@@ -155,8 +155,8 @@ thead th {
 
 .phase-card__panel {
   display: grid;
-  grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.15fr);
-  gap: 3rem;
+  grid-template-columns: minmax(360px, 1.35fr) minmax(300px, 0.85fr);
+  gap: 2rem;
   padding: 11rem 2.5rem 2.5rem;
   opacity: 0;
   visibility: hidden;
@@ -183,6 +183,10 @@ thead th {
   color: #4d5965;
 }
 
+.phase-card__subjects li {
+  white-space: nowrap;
+}
+
 .phase-card__subjects li + li {
   margin-top: 0.65rem;
 }
@@ -193,6 +197,12 @@ thead th {
   padding: 0.45rem 0.9rem;
   border: 1px solid #d8d2c9;
   border-radius: 999px;
+}
+
+.phase-card__table {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
 }
 
 .phase-card__table th,
@@ -243,6 +253,15 @@ thead th {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 8.5rem 1.5rem 1.5rem;
+  }
+
+  .phase-card__subjects li {
+    white-space: normal;
+  }
+
+  .phase-card__table {
+    max-width: none;
+    justify-self: stretch;
   }
 }
 

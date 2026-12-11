@@ -61,7 +61,7 @@
     return rows.filter((csvRow) => csvRow.some((cell) => cell.trim() !== ""));
   }
 
-/**  const phaseDetails = {
+  const phaseDetails = {
     BK01: {
       model: "R22",
       subjects: [
@@ -73,7 +73,6 @@
     },
   };
 
-  */
 
   const displayLabels = {
     "Commencement Date": "Start date",

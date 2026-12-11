@@ -48,6 +48,108 @@
         aria-live="polite">
         <p class="phase-loading">Loading course phases…</p>
       </div>
+
+      <div class="apply-action">
+        <button type="button" class="apply-button" data-open-apply>Apply</button>
+      </div>
+      <dialog id="apply-modal" class="apply-modal" aria-labelledby="apply-modal-title">
+        <form id="apply-form" class="apply-form" method="dialog" novalidate>
+          <div class="apply-form__header">
+            <h3 id="apply-modal-title">Apply</h3>
+            <button type="button" class="apply-form__close" data-close-apply aria-label="Close application form">×</button>
+          </div>
+          <div class="apply-form__layout">
+            <section class="apply-form__section" aria-labelledby="pre-entry-heading">
+              <h4 id="pre-entry-heading">Pre Entry Requirements</h4>
+
+              <fieldset class="apply-field">
+                <legend>
+                  Q1: I am an Australian Citizen or Permanent Resident
+                  <span class="apply-tooltip">
+                    <button type="button" class="apply-tooltip__button" data-apply-tooltip-button aria-expanded="false" aria-controls="citizenship-tooltip" aria-label="More information about citizenship or permanent residency">!</button>
+                    <span id="citizenship-tooltip" class="apply-tooltip__content" role="tooltip" hidden>You will be required to provide evidence of this in later stages of your application process.</span>
+                  </span>
+                </legend>
+                <div class="toggle-group">
+                  <label><input type="radio" name="citizenship" value="Australian Citizen" required><span>Australian Citizen</span></label>
+                  <label><input type="radio" name="citizenship" value="Permanent Resident"><span>Permanent Resident</span></label>
+                  <label><input type="radio" name="citizenship" value="Neither"><span>Neither</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="apply-field">
+                <legend>Q2: I am 18 years or older</legend>
+                <div class="toggle-group">
+                  <label><input type="radio" name="over-18" value="Yes" required><span>Yes</span></label>
+                  <label><input type="radio" name="over-18" value="No"><span>No</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="apply-field">
+                <legend>I hold a valid Unique Student Identifier (USI)</legend>
+                <div class="toggle-group">
+                  <label><input type="radio" name="has-usi" value="Yes" required><span>Yes</span></label>
+                  <label><input type="radio" name="has-usi" value="No"><span>No</span></label>
+                </div>
+                <div id="usi-field" class="apply-text-field" hidden>
+                  <label for="usi">USI</label>
+                  <input id="usi" name="usi" type="text" autocomplete="off">
+                </div>
+              </fieldset>
+
+              <fieldset class="apply-field">
+                <legend>I Have a Class 1 Aviation Medical Certificate</legend>
+                <div class="toggle-group">
+                  <label><input type="radio" name="class-1-medical" value="Yes" required><span>Yes</span></label>
+                  <label><input type="radio" name="class-1-medical" value="No"><span>No</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="apply-form__section" aria-labelledby="my-details-heading">
+              <h4 id="my-details-heading">My Details</h4>
+              <div class="apply-details-grid">
+                <div class="apply-text-field">
+                  <label for="first-name">First name</label>
+                  <input id="first-name" name="first-name" type="text" autocomplete="given-name" required>
+                </div>
+                <div class="apply-text-field">
+                  <label for="last-name">Last name</label>
+                  <input id="last-name" name="last-name" type="text" autocomplete="family-name" required>
+                </div>
+                <div class="apply-text-field">
+                  <label for="phone-number">Phone number</label>
+                  <input id="phone-number" name="phone-number" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="apply-text-field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <fieldset class="apply-field">
+                <legend>I would like to study at:</legend>
+                <div class="toggle-group">
+                  <label><input type="radio" name="study-location" value="Bankstown Heliport" required><span>Bankstown Heliport</span></label>
+                  <label><input type="radio" name="study-location" value="Orange Heliport"><span>Orange Heliport</span></label>
+                  <label><input type="radio" name="study-location" value="Redcliffe Heliport"><span>Redcliffe Heliport</span></label>
+                </div>
+              </fieldset>
+
+              <div class="apply-text-field">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+              </div>
+
+              <p id="apply-form-status" class="apply-form__status" role="status" aria-live="polite"></p>
+              <div class="apply-form__actions">
+                <button type="button" class="apply-form__cancel" data-close-apply>Cancel</button>
+                <button type="submit" class="apply-form__submit">Submit</button>
+              </div>
+            </section>
+          </div>
+        </form>
+      </dialog>
       <div class="tuition-fees-schedule">
         <div class="content-accordion">
           <div class="content-accordion__item">

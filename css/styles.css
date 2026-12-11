@@ -490,3 +490,255 @@ thead th {
 .content-accordion__panel p + p {
   margin-top: 1rem;
 }
+
+.apply-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.apply-button,
+.apply-form__submit {
+  padding: 0.85rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #262626;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply-modal {
+  width: min(72rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #262626;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+}
+
+.apply-modal::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.apply-form {
+  padding: 1.5rem;
+}
+
+.apply-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.apply-form__header h3 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.apply-form__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #f6f5f3;
+  color: #262626;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.apply-form__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.apply-form__section {
+  min-width: 0;
+}
+
+.apply-form__section h4 {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+}
+
+.apply-field {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.apply-field legend {
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toggle-group label {
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle-group input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggle-group span {
+  display: inline-flex;
+  padding: 0.65rem 1rem;
+  border: 1px solid #c9c2b8;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.toggle-group input:checked + span {
+  border-color: #262626;
+  background: #262626;
+  color: #ffffff;
+}
+
+.toggle-group input:focus-visible + span {
+  outline: 3px solid #262626;
+  outline-offset: 2px;
+}
+
+.apply-tooltip {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+}
+
+.apply-tooltip__button {
+  display: inline-grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #262626;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.apply-tooltip__content {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  width: min(18rem, 70vw);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #262626;
+  box-shadow: 0 12px 30px rgb(23 32 42 / 25%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.45;
+  transform: translateX(-50%);
+}
+
+.apply-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.apply-text-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.apply-details-grid .apply-text-field {
+  margin-top: 0;
+}
+
+.apply-text-field label {
+  font-weight: 700;
+}
+
+.apply-text-field input,
+.apply-text-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #c9c2b8;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+}
+
+.apply-text-field textarea {
+  resize: vertical;
+}
+
+.apply-form__status {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: #4b5563;
+}
+
+.apply-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.apply-form__cancel {
+  padding: 0.85rem 1.5rem;
+  border: 1px solid #262626;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #262626;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply-button:focus-visible,
+.apply-form button:focus-visible,
+.apply-text-field input:focus-visible,
+.apply-text-field textarea:focus-visible {
+  outline: 3px solid #262626;
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  .apply-form {
+    padding: 1.25rem;
+  }
+
+  .apply-form__layout {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .apply-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

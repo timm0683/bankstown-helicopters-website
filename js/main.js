@@ -19,3 +19,54 @@ document.querySelectorAll("[data-accordion-button]").forEach((button) => {
     }
   });
 });
+
+const applyModal = document.getElementById("apply-modal");
+const applyForm = document.getElementById("apply-form");
+const applyStatus = document.getElementById("apply-form-status");
+const usiField = document.getElementById("usi-field");
+const usiInput = document.getElementById("usi");
+const applyTooltipButton = document.querySelector("[data-apply-tooltip-button]");
+const applyTooltip = document.getElementById("citizenship-tooltip");
+
+document.querySelector("[data-open-apply]")?.addEventListener("click", () => {
+  applyModal.showModal();
+  applyModal.querySelector('input[name="citizenship"]')?.focus();
+});
+
+document.querySelectorAll("[data-close-apply]").forEach((button) => {
+  button.addEventListener("click", () => applyModal.close());
+});
+
+applyModal?.addEventListener("click", (event) => {
+  if (event.target === applyModal) applyModal.close();
+});
+
+document.querySelectorAll('input[name="has-usi"]').forEach((input) => {
+  input.addEventListener("change", () => {
+    const showUsi = input.checked && input.value === "Yes";
+    usiField.hidden = !showUsi;
+    usiInput.required = showUsi;
+    if (!showUsi) usiInput.value = "";
+  });
+});
+
+applyTooltipButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const isExpanded = applyTooltipButton.getAttribute("aria-expanded") === "true";
+  applyTooltipButton.setAttribute("aria-expanded", String(!isExpanded));
+  applyTooltip.hidden = isExpanded;
+});
+
+document.addEventListener("click", (event) => {
+  if (!applyTooltip?.hidden && !event.target.closest(".apply-tooltip")) {
+    applyTooltip.hidden = true;
+    applyTooltipButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+applyForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!applyForm.reportValidity()) return;
+  applyStatus.textContent =
+    "The application form is ready, but it is not connected to a submission service yet.";
+});

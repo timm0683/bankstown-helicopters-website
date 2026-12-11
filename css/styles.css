@@ -2068,3 +2068,7 @@ a {
 .course-hero__qualification {
   display: inline-flex;
 }
+
+.hero-background {
+  display: none;
+}

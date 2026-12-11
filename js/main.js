@@ -28,10 +28,10 @@ const usiInput = document.getElementById("usi");
 const applyTooltipButton = document.querySelector("[data-apply-tooltip-button]");
 const applyTooltip = document.getElementById("citizenship-tooltip");
 
-document.querySelector("[data-open-apply]")?.addEventListener("click", () => {
+document.querySelectorAll("[data-open-apply]").forEach((button) => button.addEventListener("click", () => {
   applyModal.showModal();
   applyModal.querySelector('input[name="citizenship"]')?.focus();
-});
+}));
 
 document.querySelectorAll("[data-close-apply]").forEach((button) => {
   button.addEventListener("click", () => applyModal.close());

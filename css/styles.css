@@ -1775,3 +1775,14 @@ body {
   font-weight: 650;
   line-height: normal;
 }
+
+.content-accordion button .content-accordion__reading-time {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: normal;
+}

@@ -1925,3 +1925,9 @@ a {
 .hero-background {
   object-position: center 53%;
 }
+
+.course-hero__qualification {
+  border-color: #262626;
+  background: #ffffff;
+  color: #262626;
+}

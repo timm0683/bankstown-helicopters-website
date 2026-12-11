@@ -1917,3 +1917,7 @@ a {
   background: var(--accent);
   color: #262626;
 }
+
+.hero-background {
+  object-position: center 38%;
+}

@@ -303,7 +303,7 @@ thead th {
 }
 
 .aircraft-filter-card__total-value {
-  margin: 0.35rem 0 0;
+  margin: 0.35rem 0 1.5rem;
   color: #262626;
   font-size: clamp(2.25rem, 5vw, 3.75rem);
   font-weight: 800;
@@ -357,14 +357,3 @@ thead th {
 }
 
 
-.out-of-pocket-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 18px 50px rgb(23 32 42 / 8%);
-}

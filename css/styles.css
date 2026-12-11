@@ -2064,3 +2064,7 @@ a {
 .phase-card.is-open .phase-card__number-suffix {
   display: inline;
 }
+
+.course-hero__qualification {
+  display: inline-flex;
+}

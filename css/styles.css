@@ -1941,3 +1941,100 @@ a {
 .tuition-fees-schedule button {
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.site-footer {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(3rem, 6vw, 4.5rem) 0 2.5rem;
+  border: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #111111;
+  color: #f5f5f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.site-footer__brand h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.site-footer__brand p {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  color: #c9c9c4;
+  line-height: 1.55;
+}
+.site-footer__pill {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #3a3a38;
+  border-radius: 999px;
+  color: #e8e8e2;
+  font-size: 0.82rem;
+}
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+.site-footer h3 {
+  margin: 0 0 1.25rem;
+  color: #a8a8a2;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-footer__columns a {
+  display: block;
+  margin-bottom: 1.1rem;
+  color: #f5f5f2;
+  text-decoration: none;
+}
+.site-footer__columns a:hover { text-decoration: underline; }
+.site-footer address {
+  margin-bottom: 1.75rem;
+  color: #c9c9c4;
+  font-style: normal;
+  line-height: 1.55;
+}
+.site-footer address strong {
+  display: block;
+  color: #f5f5f2;
+  font-weight: 550;
+}
+.site-footer address a {
+  display: inline-block;
+  margin-top: 0.45rem;
+  margin-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.site-footer__licences {
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #2c2c2a;
+}
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: #c9c9c4;
+  font-size: 0.9rem;
+}
+.site-footer__bottom p { margin: 0; }
+.site-footer__bottom a {
+  margin-left: 1rem;
+  color: #f5f5f2;
+  text-decoration: none;
+}
+@media (max-width: 820px) {
+  .site-footer__columns { grid-template-columns: 1fr 1fr; }
+  .site-footer__bottom { flex-direction: column; }
+  .site-footer__bottom a:first-child { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .site-footer__columns { grid-template-columns: 1fr; }
+}

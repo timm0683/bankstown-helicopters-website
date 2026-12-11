@@ -1686,3 +1686,15 @@ body {
     bottom: auto;
   }
 }
+
+.aircraft-filter-card__heading,
+.aircraft-option-heading,
+.aircraft-filter-card__description {
+  display: none;
+}
+
+@media (min-width: 821px) {
+  .aircraft-filter-card {
+    top: clamp(430px, 42vw, 510px);
+  }
+}
